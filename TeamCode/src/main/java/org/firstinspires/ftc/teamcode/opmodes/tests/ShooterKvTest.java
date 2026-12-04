@@ -32,11 +32,11 @@ import java.util.List;
 @TeleOp(name = "Test | Shooter kV Sweep", group = "Test")
 public class ShooterKvTest extends LinearOpMode {
 
-    public static double V_START = 4;
-    public static double V_END = 10;
+    public static double V_START = 2;
+    public static double V_END = 12;
     public static double V_STEP = 2;
     public static double SETTLE_S = 3.0;
-    public static double MEASURE_S = 1.0;
+    public static double MEASURE_S = 2.0;
 
     @Override
     public void runOpMode() {

@@ -62,7 +62,7 @@ public class SubsystemManager {
     public void goShootSequence(boolean far){
         shotRpm = far ? Constants.SHOOTER_RPM_FAR : Constants.SHOOTER_RPM_CLOSE;
         setStates(far ? States.GO_SHOOT_FAR : States.GO_SHOOT_CLOSE);
-        drivenSequence = true;
+        drivenSequence = true;                 // después de setStates (que lo pone en false)
         scheduleState(States.SPINUP);
         scheduleState(States.SHOOT);
         scheduleState(States.STOP);

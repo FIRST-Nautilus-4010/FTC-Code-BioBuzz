@@ -44,6 +44,11 @@ public class ShooterIo {
         return voltage;
     }
 
+    /** Potencia directa, sin PID ni compensación (solo para pruebas de lazo abierto). */
+    public void setPower(double power){
+        shooterMotor.setPower(power);
+    }
+
     public void stop(){
         shooterMotor.setPower(0);
     }

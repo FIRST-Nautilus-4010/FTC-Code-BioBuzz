@@ -42,3 +42,10 @@ Dashboard: conéctate al WiFi del Control Hub y abre http://192.168.43.1:8080/da
 - `SubsystemManager`: `goShootSequence` marca `drivenSequence = true`; `driverOverride()` también cubre `PARK`.
 - `teleOp`: usa `manager.driverOverride()`; el aviso de desacuerdo de alianza ya no se borra; `logAlliance()` también en `periodic()`; `EndPoseSave.clear()` en `end()`.
 - `Robot`: `getMechanisms()` devuelve el set ya creado.
+
+## Diagnóstico del shooter (si no pasa de cierta velocidad)
+Dos tests con la misma estructura y los mismos botones (A = PID, B = potencia abierta):
+- **Test | Shooter Directo**: el motor se crea en el propio test; NO usa subsystem ni Constants.
+- **Test | Shooter con Subsystem**: usa ShooterSubsystem + ShooterIo + Constants.
+Compáralos: si el Directo llega a más velocidad que el de Subsystem, el problema está en el subsystem.
+(`ShooterIo` ganó `setPower(double)` para la prueba de lazo abierto.)

@@ -11,29 +11,29 @@ import com.acmerobotics.dashboard.config.Config;
 public class Constants {
 
     // ---------------- Shooter ----------------
-    public static boolean SHOOTER_REVERSED = true;
+    public static boolean SHOOTER_REVERSED = false;
     public static double SHOOTER_TICKS_PER_REV = 28;
     /** Relación de reducción motor→flywheel (vueltas de motor por vuelta de flywheel).
      *  rpm_flywheel = rpm_motor / RATIO. Si el flywheel gira MÁS rápido que el motor, usa un número < 1. */
-    public static double SHOOTER_RATIO = 1.2;
+    public static double SHOOTER_RATIO = 1;
     public static double SHOOTER_FILTER_ALPHA = 0.35;    // 1 = sin filtro; menor = más suave
-    public static double SHOOTER_KV = 0.0021;            // volts por RPM   (ver ShooterKvTest)
-    public static double SHOOTER_KP = 0.004;             // volts por RPM de error
+    public static double SHOOTER_KV = 0.00321;            // volts por RPM   (ver ShooterKvTest)
+    public static double SHOOTER_KP = 0.65;             // volts por RPM de error
     public static double SHOOTER_KI = 0.0;               // déjala en 0 hasta que KV y KP estén bien
     public static double SHOOTER_TOLERANCE_RPM = 60;
-    public static double SHOOTER_READY_HOLD_MS = 100;
+    public static double SHOOTER_READY_HOLD_MS = 1000;
     public static double SHOOTER_RPM_CLOSE = 3000;
-    public static double SHOOTER_RPM_FAR = 3600;
+    public static double SHOOTER_RPM_FAR = 3500;
 
     // ---------------- Intake ----------------
-    public static boolean INTAKE_REVERSED = false;
+    public static boolean INTAKE_REVERSED = true;
     public static double INTAKE_TICKS_PER_REV = 28;      // ticks del EJE DE SALIDA (ver IntakeTest)
     public static double INTAKE_TAKE_RPM = 1500;
     public static double INTAKE_THROW_RPM = 1500;
 
     // ---------------- Secuencias ----------------
-    public static double FEED_TIME_S = 1.2;
-    public static double SPINUP_TIMEOUT_S = 3.0;
+    public static double FEED_TIME_S = 2;
+    public static double SPINUP_TIMEOUT_S = 5.0;
     public static double DRIVE_TIMEOUT_S = 4.0;
 
     // ---------------- Drive ----------------
